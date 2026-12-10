@@ -1,0 +1,138 @@
+/* ===========================================================================
+   rytse.com — plain personal site. Hand-rolled, no dependencies, (almost) no JS.
+   =========================================================================== */
+
+:root {
+  --bg:    #ffffff;
+  --ink:   #1a1a1a;
+  --soft:  #444;
+  --faint: #767676;
+  --line:  #e5e5e5;
+  --link:  #1a4fba;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 1.7rem; font-weight: 700; margin: 0 0 2px; letter-spacing: -0.01em; }
+h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 2.4rem 0 0.7rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+
+p { margin: 0 0 1rem; }
+
+/* ---------- header / nav ---------- */
+.topnav {
+  border-bottom: 1px solid var(--line);
+}
+.topnav .wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 52px;
+  gap: 16px;
+}
+.topnav .home { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.topnav .home:hover { text-decoration: none; }
+.topnav nav { display: flex; gap: 18px; }
+.topnav nav a { color: var(--soft); font-size: 15px; }
+
+/* ---------- intro block ---------- */
+.intro {
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  margin: 40px 0 8px;
+}
+.intro .photo {
+  width: 108px;
+  height: 108px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--line);
+}
+.intro .who { padding-top: 2px; }
+.intro .tagline { color: var(--faint); margin: 2px 0 0; font-size: 1rem; }
+.intro .links {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--faint);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+/* ---------- body content ---------- */
+main { padding: 8px 0 64px; }
+main p { color: var(--ink); }
+
+.note {
+  font-size: 0.92rem;
+  color: var(--faint);
+}
+
+/* experience / education / writing lists */
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries li { margin: 0 0 1.1rem; }
+.entries .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+}
+.entries .when { font-family: var(--mono); font-size: 13px; color: var(--faint); white-space: nowrap; }
+.entries .sub { color: var(--soft); font-size: 0.95rem; margin: 1px 0 0; }
+.entries .detail { color: var(--soft); font-size: 0.95rem; margin: 4px 0 0; }
+
+/* compact inline list (education etc.) */
+ul.plain { margin: 0; padding-left: 1.1rem; }
+ul.plain li { margin-bottom: 0.4rem; }
+
+/* skills chips */
+.skills { margin-top: 0.3rem; }
+.skills .grp { margin-bottom: 0.9rem; }
+.skills .lab {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.skills .items { color: var(--soft); font-size: 0.97rem; }
+
+/* ---------- footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 40px;
+  font-size: 14px;
+  color: var(--faint);
+}
+footer a { color: var(--soft); }
+
+@media (max-width: 560px) {
+  .intro { gap: 18px; }
+  .intro .photo { width: 84px; height: 84px; }
+  .entries .row { flex-direction: column; gap: 1px; }
+}
